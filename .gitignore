@@ -33,6 +33,10 @@ coverage/
 # Editor/agent scratch that is not part of the product
 paper-v2-corrected.docx.backup
 
+# Local testing notes: carries the host LAN IP and the port map, and this
+# repository is public. Keep it on this machine only.
+TESTING_WITH_LAN_IP.md
+
 # Project-level agent skills. They encode conventions of THIS codebase, so they
 # are deliberately local: the universal delivery rules live in the global
 # OpenCode config, and these are the CyberVault-specific companion. Keeping them

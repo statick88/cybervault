@@ -30,7 +30,7 @@
 | 17 | Security | Agregar sección de threat model corregida | Alta |
 | 18 | Testing | Agregar cobertura: 16 suites, 197 tests, 100% pipeline | Media |
 | 19 | Discussion | Agregar limitaciones reales del sistema | Alta |
-| 20 | Discussion | Mencionar Redis pendiente de integración | Baja |
+| 20 | Discussion | Mencionar el estado real de Redis: rate-limit y JTI lo usan en runtime, cache/sesiones no | Baja |
 | 21 | Conclusion | Ajustar claims a resultados medidos | Alta |
 | 22 | References | Agregar referencia a RFC 7919 (TLS), OWASP ASVS | Media |
 
@@ -139,7 +139,7 @@ Agregar diagrama de arquitectura con las 4 capas y las dependencias invertidas. 
 | Backend | TypeScript / Node.js | v24.18.0 |
 | Extension | Chrome Extension (Manifest V3) | — |
 | Database | PostgreSQL | 16 |
-| Cache | Redis | 7 (configurado, pendiente integración) |
+| Cache | Redis | 7 (configurado en compose; cache/sesiones sin callers en runtime) |
 | Storage | IPFS | con circuit breaker + retry |
 | Crypto | Web Crypto API (Node.js) | — |
 | Testing | Jest + Playwright + Supertest | — |
@@ -427,7 +427,7 @@ Environment:
 **Agregar sección de limitaciones:**
 1. **Server-side metadata:** El servidor conoce dominios asociados a credenciales (no es zero-knowledge completo)
 2. **IPFS dependence:** Requiere nodo IPFS para almacenamiento descentralizado; fallback a in-memory store
-3. **Redis pendiente:** Cache/sesiones no implementadas aún (configurado en docker-compose)
+3. **Redis:** cache/sesiones existen en código pero nadie las usa en runtime; Redis solo lo usan rate-limit y JTI (compose lo configura, CI no levanta Redis)
 4. **Chrome Extension:** UI creada pero sin tests end-to-end
 5. **Escalabilidad:** Benchmarks ejecutados en máquina single-node; no se ha probado con carga distribuida
 6. **Dataset size:** 75 escenarios es limitado para conclusiones estadísticas robustas

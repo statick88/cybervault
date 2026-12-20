@@ -248,18 +248,22 @@ instantiates it. The live endpoint is `POST /api/v1/vaults/{vaultId}/managed-rel
 
 ### 5.3 JTI single-use
 
-- `verifyAndConsumeJti` (`src/infrastructure/crypto/jti-store.ts:177`) is the
+- `verifyAndConsumeJti` (`src/infrastructure/crypto/jti-store.ts:206`) is the
   only entry point used by the release flow
   (`src/application/use-cases/managed-release.use-case.ts:157`).
 - Two implementations: `InMemoryJtiStore` (`src/infrastructure/crypto/jti-store.ts:34`)
-  and `RedisJtiStore` (`src/infrastructure/crypto/jti-store.ts:89`).
-- Selection happens in `createJtiStore` (`src/infrastructure/crypto/jti-store.ts:143`):
+  and `RedisJtiStore` (`src/infrastructure/crypto/jti-store.ts:118`).
+- Selection happens in `createJtiStore` (`src/infrastructure/crypto/jti-store.ts:172`):
   Redis is used **only** when `REDIS_URL` is set *and* is not the
   `redis://localhost:6379` default.
-- **In the shipped Compose topology the JTI store is in-process.** Compose sets
-  `REDIS_HOST`/`REDIS_PORT` (`docker-compose.yml:43`–`44`) but never `REDIS_URL`,
-  so `createJtiStore` returns `InMemoryJtiStore`. Consequence: replay protection
-  does not survive a Core restart and is not shared between two Core replicas.
+- **In the shipped Compose topology the JTI store is Redis-backed.** Compose
+  sets `REDIS_HOST` (`docker-compose.yml:48`) and `REDIS_URL=redis://redis:6379`
+  (`:56` for `api`, `:145` for `plus`); the service name deliberately does not
+  match the `redis://localhost:6379` sentinel, so `createJtiStore` returns
+  `RedisJtiStore`. Replay protection therefore survives a Core restart and is
+  shared between Core replicas. Without `REDIS_URL` — or with the localhost
+  sentinel, which stays the development case — it falls back to
+  `InMemoryJtiStore`.
 - Consumption order inside the release flow is fixed by position: signature →
   TTL → JTI → credential resolution → unwrap
   (`src/application/use-cases/managed-release.use-case.ts:136` → `:153` → `:157`

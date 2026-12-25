@@ -1,13 +1,4 @@
-# RQ1 — Which detectable failures does the test suite miss?
-
-**Status:** executed. Mutation analysis of 8 security predicates.
-**Branch:** `research/rq5-mutation-analysis` (merged to `main` @ 39a5712)
-**Protocol:** `research/PROTOCOL.md` P1, `research/EVALUATION-PLAN.md` RQ5
-**Result:** 5/8 killed, 3 survived → each survivor now pinned by a new test verified red-with-mutant / green-without.
-
----
-
-## RQ1 — Reachable key paths: Which cryptographic keys can an adversary with full database access recover?
+# RQ1 — Reachable key paths: Which cryptographic keys can an adversary with full database access recover?
 
 **Research question:** *Given every row in every table, what can an attacker actually recover?*
 
